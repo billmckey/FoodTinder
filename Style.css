@@ -1,0 +1,556 @@
+/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #3e2723;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Главный экран */
+.kitchen-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&q=80') no-repeat center center;
+    background-size: cover;
+    z-index: -1;
+}
+
+.main-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+.main-btn {
+    display: inline-block;
+    padding: 22px 60px;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px;
+    text-align: center;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-width: 280px;
+    text-transform: uppercase;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.menu-btn {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #5d1f1f;
+    border: 2px solid #ff9a9e;
+    box-shadow: 0 8px 25px rgba(255, 154, 158, 0.4);
+}
+
+.choice-btn {
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+    color: #2d1b4e;
+    border: 2px solid #c9a0dc;
+    box-shadow: 0 8px 25px rgba(161, 140, 209, 0.4);
+}
+
+.add-dish-btn {
+    background: linear-gradient(135deg, #84fab0, #8fd3f4);
+    color: #0a3d2e;
+    border: 2px solid #84fab0;
+    box-shadow: 0 8px 25px rgba(132, 250, 176, 0.4);
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.main-btn:active {
+    transform: scale(0.95);
+}
+
+/* Страницы (меню, добавить, тиндер режим) */
+.page-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fef9f4 0%, #fdf2f8 50%, #f8f0ff 100%);
+    position: relative;
+}
+
+.page-title {
+    font-family: 'Lobster', cursive;
+    font-size: 48px;
+    text-align: center;
+    color: #d84315;
+    margin-bottom: 40px;
+    margin-top: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #ff6b6b, #d84315);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Кнопка закрытия */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #5d1f1f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+    z-index: 100;
+}
+
+    .close-btn:hover {
+        transform: rotate(90deg) scale(1.1);
+        box-shadow: 0 6px 20px rgba(255, 154, 158, 0.5);
+    }
+
+/* Страница меню с сеткой карточек */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.menu-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid #ffe0e6;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+    .menu-card:hover {
+        transform: scale(1.06);
+        border-color: #ffb3c1;
+        box-shadow: 0 12px 30px rgba(255, 154, 158, 0.25);
+    }
+
+    .menu-card:active {
+        transform: scale(0.92);
+        transition: transform 0.15s ease;
+    }
+
+.menu-card-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #fce4ec;
+}
+
+    .menu-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+.menu-card:hover .menu-card-image img {
+    transform: scale(1.08);
+}
+
+.menu-card-title {
+    font-family: 'Lobster', cursive;
+    font-size: 22px;
+    color: #c0392b;
+    text-align: center;
+    padding: 16px 10px;
+    background: linear-gradient(180deg, #fff 0%, #fff5f5 100%);
+    letter-spacing: 1px;
+}
+
+/* Добавить карточки с текстовыми полями */
+.add-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.add-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 3px solid #e8d5e0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+    .add-card:focus-within {
+        border-color: #84fab0;
+        box-shadow: 0 6px 25px rgba(132, 250, 176, 0.2);
+    }
+
+.add-card-header {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    color: #880e4f;
+    font-family: 'Lobster', cursive;
+    font-size: 20px;
+    text-align: center;
+    padding: 14px;
+    letter-spacing: 1px;
+}
+
+.add-input {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: 'Open Sans', sans-serif;
+    background: #fffafc;
+    color: #3e2723;
+    resize: vertical;
+    min-height: 80px;
+}
+
+    .add-input::placeholder {
+        color: #c9a0b0;
+    }
+
+.add-submit-btn {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 18px;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Open Sans', sans-serif;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, #84fab0, #8fd3f4);
+    color: #0a3d2e;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(132, 250, 176, 0.3);
+}
+
+    .add-submit-btn:not(:disabled):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(132, 250, 176, 0.4);
+    }
+
+    .add-submit-btn:not(:disabled):active {
+        transform: scale(0.96);
+    }
+
+    .add-submit-btn:disabled {
+        background: #e0e0e0;
+        color: #9e9e9e;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+
+/* Попап после успешного добавления блюда */
+.success-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.success-content {
+    background: white;
+    padding: 50px 60px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+    .success-content h2 {
+        font-size: 60px;
+        color: #4caf50;
+        margin-bottom: 10px;
+    }
+
+    .success-content p {
+        font-size: 24px;
+        color: #3e2723;
+        font-family: 'Lobster', cursive;
+    }
+
+/* Тиндер режим */
+.tinder-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fef9f4 0%, #fdf2f8 50%, #f8f0ff 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tinder-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 3px solid #ffe0e6;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+    margin-top: 60px;
+    margin-bottom: 30px;
+    cursor: default;
+}
+
+    .tinder-card.swipe-left {
+        animation: swipeLeftAnim 0.4s ease forwards;
+    }
+
+    .tinder-card.swipe-right {
+        animation: swipeRightAnim 0.4s ease forwards;
+    }
+
+.tinder-card-image {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background: #fce4ec;
+}
+
+    .tinder-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.tinder-card-info {
+    padding: 25px;
+    background: linear-gradient(180deg, #fff 0%, #fff5f9 100%);
+}
+
+    .tinder-card-info h2 {
+        font-family: 'Lobster', cursive;
+        font-size: 28px;
+        color: #c0392b;
+        margin-bottom: 12px;
+    }
+
+    .tinder-card-info p {
+        font-size: 16px;
+        color: #6d4c41;
+        line-height: 1.6;
+    }
+
+.tinder-buttons {
+    display: flex;
+    gap: 40px;
+    margin-top: 10px;
+}
+
+.tinder-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skip-btn {
+    background: linear-gradient(135deg, #fff, #ffe0e0);
+    color: #e53935;
+    border: 3px solid #ffcdd2;
+}
+
+.like-btn {
+    background: linear-gradient(135deg, #fff, #e0ffe0);
+    color: #43a047;
+    border: 3px solid #c8e6c9;
+}
+
+.tinder-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.tinder-btn:active {
+    transform: scale(0.9);
+}
+
+/* Попап взаимного лайка */
+.match-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.4s ease;
+}
+
+.match-content {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 450px;
+}
+
+    .match-content h2 {
+        font-family: 'Lobster', cursive;
+        font-size: 36px;
+        color: #e91e63;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 3px rgba(233, 30, 99, 0.3);
+    }
+
+    .match-content img {
+        max-width: 100%;
+        max-height: 300px;
+        border-radius: 20px;
+        margin: 15px 0;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+.match-text {
+    font-family: 'Lobster', cursive;
+    font-size: 28px;
+    color: #d84315;
+    margin-top: 15px;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes swipeLeftAnim {
+    0% {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-200%) rotate(-25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes swipeRightAnim {
+    0% {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(200%) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .button-group {
+        gap: 20px;
+    }
+
+    .main-btn {
+        padding: 18px 40px;
+        font-size: 18px;
+        min-width: 220px;
+    }
+
+    .page-title {
+        font-size: 32px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .add-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tinder-card {
+        max-width: 100%;
+    }
+
+    .tinder-card-image {
+        height: 250px;
+    }
+}
