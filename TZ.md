@@ -4,6 +4,12 @@
 Описание проекта
 Веб-приложение для просмотра и добавления блюд с функцией случайного выбора в стиле Tinder.
 
+<img width="191" height="116" alt="draft4" src="https://github.com/user-attachments/assets/c19f32fb-b078-4b84-9e8f-ee88ad84f6b3" />
+<img width="158" height="103" alt="draft3" src="https://github.com/user-attachments/assets/fd55558f-97cd-48ae-8214-85a99fa04ccd" />
+<img width="158" height="103" alt="draft2" src="https://github.com/user-attachments/assets/953bed2b-88a6-458f-8c17-5fdc3b0270fe" />
+<img width="158" height="103" alt="draft" src="https://github.com/user-attachments/assets/779d2f26-5511-45e5-b825-47835bb93fba" />
+
+
 
 Распределение задач
 
